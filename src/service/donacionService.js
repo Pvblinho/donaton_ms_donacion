@@ -1,4 +1,4 @@
-import donacionRepository from '../repository/donacionRepository.js';
+const donacionRepository = require('../repository/donacionRepository.js');
 
 const getDonacionById = (id) => donacionRepository.getDonacionById(id);
 
@@ -26,7 +26,7 @@ const validateDonacion = (donacion) => {
     }
 }
 
-export default {
+module.exports = {
     getDonacionById,
     createDonacion,
     updateDonacion,

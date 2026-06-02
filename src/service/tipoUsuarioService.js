@@ -1,4 +1,4 @@
-import {tipoUsuarioRepository} from "../repository/tipoUsuarioRepository.js";
+const tipoUsuarioRepository = require('../repository/tipoUsuarioRepository.js');
 
 const getTipoUsuarioById = (id) => tipoUsuarioRepository.getTipoUsuarioById(id);
 
@@ -30,7 +30,7 @@ const validateTipoUsuarioData = ({nombre}) => {
     }
 }
 
-export default {
+module.exports = {
     getTipoUsuarioById,
     createTipoUsuario,
     updateTipoUsuario,

@@ -1,39 +1,35 @@
-const Database = require('better-sqlite3');
-const path     = require('path');
+const { Sequelize } = require('sequelize');
+require('dotenv').config();
 
-// Conectar (o crear) la base de datos
-const db = new Database(
-  path.resolve(process.env.DB_PATH)
-);
+const sequelize = new Sequelize(process.env.DB_URL, {
+    dialect: 'postgres',
+    dialectOptions: {
+        ssl: {
+            require: true,
+            rejectUnauthorized: false
+        }
+    },
+    logging: false
+});
 
-// Crear tabla si no existe
-db.exec(`
-  CREATE TABLE IF NOT EXISTS users (
-    id        INTEGER PRIMARY KEY AUTOINCREMENT,
-    name      TEXT    NOT NULL,
-    email     TEXT    NOT NULL UNIQUE,
-    password  TEXT    NOT NULL,
-    role      TEXT    DEFAULT 'user',
-    createdAt TEXT    DEFAULT CURRENT_TIMESTAMP
-  );
-  CREATE TABLE IF NOT EXISTS donations (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    userId      INTEGER NOT NULL,
-    amount      REAL    NOT NULL,
-    message     TEXT,
-    createdAt   TEXT    DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (userId) REFERENCES users(id)
-  );
-  CREATE TABLE IF NOT EXISTS categories (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    title       TEXT    NOT NULL,
-    description TEXT
-  );
-  CREATE TABLE IF NOT EXISTS type_user (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    name        TEXT    NOT NULL
-  );
+module.exports = sequelize;
 
-`);
+const User = require('../model/user');
+const Categoria = require('../model/categoria');
+const Donacion = require('../model/donacion');
+const TipoUsuario = require('../model/tipoUsuario');
 
-module.exports = db; // Exportar para usar en otras partes
+User.hasMany(Donacion, { foreignKey: 'usuarioId' });
+Donacion.belongsTo(User, { foreignKey: 'usuarioId' });
+Categoria.hasMany(Donacion, { foreignKey: 'categoriaId' });
+Donacion.belongsTo(Categoria, { foreignKey: 'categoriaId' });
+TipoUsuario.hasMany(User, { foreignKey: 'tipoUsuarioId' });
+User.belongsTo(TipoUsuario, { foreignKey: 'tipoUsuarioId' });
+
+sequelize.sync()
+    .then(() => {
+        console.log('Base de datos sincronizada correctamente.');
+    })
+    .catch((error) => {
+        console.error('Error al sincronizar la base de datos:', error);
+    }); 

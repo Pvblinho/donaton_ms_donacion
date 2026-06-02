@@ -1,4 +1,4 @@
-import {categoriaRepository} from '../repository/categoriaRepository.js';
+const categoriaRepository = require('../repository/categoriaRepository.js');
 
 const getCategoriaById = (id) => categoriaRepository.getCategoriaById(id);
 
@@ -29,7 +29,7 @@ const validateCategoriaData = ({nombre}) => {
     }
 }
 
-export default {
+module.exports = {
     getCategoriaById,
     createCategoria,
     updateCategoria,

@@ -1,4 +1,4 @@
-import userRepository from "../repository/userRepository.js";
+const userRepository = require('../repository/userRepository.js');
 
 const getUserById = (id) => userRepository.getUserById(id);
 
@@ -36,7 +36,7 @@ const validateUserData = ({rut, nombre, email, password}) => {
     }
 }
 
-export default {
+module.exports = {
     getUserById,
     createUser,
     updateUser,

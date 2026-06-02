@@ -1,4 +1,4 @@
-import userService from '../services/userService.js';
+const userService = require('../service/userService.js');
 
 const getUserById = async (req, res) => {
     try {
@@ -48,7 +48,7 @@ const deleteUser = async (req, res) => {
     }
 }
 
-export {
+module.exports = {
     getUserById,
     createUser,
     updateUser,

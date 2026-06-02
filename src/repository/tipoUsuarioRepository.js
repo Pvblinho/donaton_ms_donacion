@@ -1,27 +1,33 @@
-import {tipoUsuario} from "../models/tipoUsuario.js";
+const TipoUsuario = require('../model/tipoUsuario.js');
 
 const getTipoUsuarioById = (id) => {
-    return tipoUsuario.findByPk(id);
+    return TipoUsuario.findByPk(id);
 }
 
 const createTipoUsuario = (tipo) => {
-    return tipoUsuario.create(tipo);
+    return TipoUsuario.create(tipo);
 }
+
 const updateTipoUsuario = (id, tipo) => {
-    return tipoUsuario.update(tipo, {
+    return TipoUsuario.update(tipo, {
         where: { id }
     });
 }
 
 const deleteTipoUsuario = (id) => {
-    return tipoUsuario.destroy({
+    return TipoUsuario.destroy({
         where: { id }
     });
 }
 
-export {
+const getAllTipoUsuarios = () => {
+    return TipoUsuario.findAll();
+}
+
+module.exports = {
     getTipoUsuarioById,
     createTipoUsuario,
     updateTipoUsuario,
-    deleteTipoUsuario
+    deleteTipoUsuario,
+    getAllTipoUsuarios
 }

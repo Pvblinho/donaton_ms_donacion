@@ -1,28 +1,33 @@
-import {Donaciones} from "../models/donaciones.js";
-
+const Donacion = require('../model/donacion.js');
 
 const getDonacionById = (id) => {
-    return Donaciones.findByPk(id);
+    return Donacion.findByPk(id);
 }
 
 const createDonacion = (donacion) => {
-    return Donaciones.create(donacion);
+    return Donacion.create(donacion);
 }
+
 const updateDonacion = (id, donacion) => {
-    return Donaciones.update(donacion, {
+    return Donacion.update(donacion, {
         where: { id }
     });
 }
 
 const deleteDonacion = (id) => {
-    return Donaciones.destroy({
+    return Donacion.destroy({
         where: { id }
     });
 }
 
-export {
+const getAllDonaciones = () => {
+    return Donacion.findAll();
+}
+
+module.exports = {
     getDonacionById,
     createDonacion,
     updateDonacion,
-    deleteDonacion
+    deleteDonacion,
+    getAllDonaciones
 }

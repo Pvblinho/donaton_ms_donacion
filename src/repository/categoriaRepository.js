@@ -1,27 +1,33 @@
-import { Categorias } from "../models/categorias.js";
+const Categoria = require('../model/categoria.js');
 
 const getCategoriaById = (id) => {
-    return Categorias.findByPk(id);
+    return Categoria.findByPk(id);
 }
 
 const createCategoria = (categoria) => {
-    return Categorias.create(categoria);
+    return Categoria.create(categoria);
 }
+
 const updateCategoria = (id, categoria) => {
-    return Categorias.update(categoria, {
+    return Categoria.update(categoria, {
         where: { id }
     });
 }
 
 const deleteCategoria = (id) => {
-    return Categorias.destroy({
+    return Categoria.destroy({
         where: { id }
     });
 }
 
-export {
+const getAllCategorias = () => {
+    return Categoria.findAll();
+}
+
+module.exports = {
     getCategoriaById,
     createCategoria,
     updateCategoria,
-    deleteCategoria
-}   
+    deleteCategoria,
+    getAllCategorias
+}

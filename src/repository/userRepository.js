@@ -1,27 +1,33 @@
-import {users} from "../models/users.js";
+const User = require('../model/user.js');
 
 const getUserById = (id) => {
-    return users.findByPk(id);
+    return User.findByPk(id);
 }
 
 const createUser = (user) => {
-    return users.create(user);
+    return User.create(user);
 }
+
 const updateUser = (id, user) => {
-    return users.update(user, {
+    return User.update(user, {
         where: { id }
     });
 }
 
 const deleteUser = (id) => {
-    return users.destroy({
+    return User.destroy({
         where: { id }
     });
 }
 
-export {
+const getAllUsers = () => {
+    return User.findAll();
+}
+
+module.exports = {
     getUserById,
     createUser,
     updateUser,
-    deleteUser
+    deleteUser,
+    getAllUsers
 }

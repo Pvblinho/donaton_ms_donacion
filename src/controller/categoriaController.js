@@ -1,4 +1,4 @@
-import {categoriaService} from '../services/categoriaService.js';
+const categoriaService = require('../service/categoriaService.js');
 
 const getCategoriaById = async (req, res) => {
     const { id } = req.params;
@@ -53,7 +53,7 @@ const deleteCategoria = async (req, res) => {
     }
 }
 
-export {
+module.exports = {
     getCategoriaById,
     createCategoria,
     updateCategoria,

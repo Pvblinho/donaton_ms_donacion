@@ -1,4 +1,4 @@
-import {tipoUsuarioService} from '../services/tipoUsuarioService.js';
+const tipoUsuarioService = require('../service/tipoUsuarioService.js');
 
 const getTipoUsuarioById = async (req, res) => {
     const { id } = req.params;
@@ -53,7 +53,7 @@ const deleteTipoUsuario = async (req, res) => {
     }
 }
 
-export {
+module.exports = {
     getTipoUsuarioById,
     createTipoUsuario,
     updateTipoUsuario,

@@ -1,4 +1,4 @@
-import {donacionService} from '../service/donacionService.js';
+const donacionService = require('../service/donacionService.js');
 
 const getDonacionById = async (req, res) => {
     try {
@@ -48,7 +48,7 @@ const deleteDonacion = async (req, res) => {
     }
 }
 
-export {
+module.exports = {
     getDonacionById,
     createDonacion,
     updateDonacion,

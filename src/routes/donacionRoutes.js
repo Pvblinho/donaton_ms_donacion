@@ -1,14 +1,14 @@
-import express from 'express';
-import db from '../config/db.js';
-import verifyToken from '../middleware/auth.js';
-import donacionController from '../controllers/donacionController.js';
+const express = require('express');
+const db = require('../config/db.js');
+const verifyToken = require('../middleware/auth.js');
+const donacionController = require('../controller/donacionController.js');
 
 const router = express.Router();
 
 router.use(verifyToken);
 
 // get /donaciones listar todas las donaciones
-router.get('/', donacionController.getAllDonaciones);
+router.get('/', donacionController.getDonacionById);
 
 //get /donaciones/:id obtener una donacion por id
 router.get('/:id', donacionController.getDonacionById);
@@ -22,4 +22,4 @@ router.put('/:id', verifyToken, donacionController.updateDonacion);
 //delete /donaciones/:id eliminar una donacion por id
 router.delete('/:id', verifyToken, donacionController.deleteDonacion);
 
-export default router;
+module.exports = router;
